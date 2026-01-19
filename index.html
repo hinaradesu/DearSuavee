@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I messed up… please read 🥺</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff0f6;
+      --bg2:#efe7fb;
+      --kuromi-pink:#ffb6d2;
+      --kuromi-dark:#1f1b2e;
+      --card-bg: rgba(255,255,255,0.7);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 20%, rgba(255, 182, 210,0.12), transparent 8%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--kuromi-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeIn .45s ease forwards;
+    }
+
+    .page.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 18px 22px;
+      box-shadow: 0 8px 30px rgba(31,27,46,0.07);
+      max-width: 760px;
+      width: calc(100% - 40px);
+      margin-top: 10px;
+      backdrop-filter: blur(6px);
+    }
+
+    h1 { font-size: 2rem; margin: 6px 0 8px; }
+    p { max-width: 760px; line-height: 1.7; font-size: 1rem; margin: 6px 0; }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-size: 0.98rem;
+      transition: all 0.22s cubic-bezier(.2,.9,.2,1);
+      box-shadow: 0 6px 18px rgba(31,27,46,0.06);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg,var(--kuromi-pink), #ff9fc9);
+      color: white;
+      border-color: rgba(0,0,0,0.06);
+    }
+    .btn-muted{
+      background: transparent;
+      color: var(--kuromi-dark);
+      border-color: rgba(31,27,46,0.06);
+      backdrop-filter: blur(4px);
+    }
+
+    button:hover { transform: translateY(-4px) scale(1.01); }
+
+    /* character images tuned per page */
+    .character {
+      width: 220px;
+      margin-bottom: 20px;
+      animation: kuromiFloat 4.5s ease-in-out infinite;
+      will-change: transform;
+    }
+    /* slightly different sizing for visual balance */
+    .character.choice{ width: 240px; }
+    .character.apology1{ width: 220px; }
+    .character.apology2{ width: 220px; }
+    .character.beg{ width: 240px; filter: grayscale(.05) drop-shadow(0 10px 18px rgba(31,27,46,0.12)); }
+
+    /* small entrance */
+    .enter-up{ transform: translateY(8px) scale(.995); opacity: 0; animation: enterUp .45s cubic-bezier(.2,.9,.2,1) forwards; }
+
+    .apology { white-space: pre-line; opacity: 0; animation: typeFade .9s ease forwards; animation-delay: .18s; }
+
+    .heart { position: fixed; bottom: -20px; font-size: 16px; animation: rise 6s linear infinite; opacity: 0.8; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes kuromiFloat {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-14px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes rise { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-120vh); opacity: 0; } }
+    @keyframes enterUp { to { transform: translateY(0) scale(1); opacity: 1; } }
+    @keyframes typeFade { to { opacity: 1; } }
+
+    .dark { background: linear-gradient(135deg,#f0e8fb,#efe6f4); }
+
+    /* responsive tweaks */
+    @media (max-width:600px){
+      .character{ width: 48vw; }
+      .character.apology1, .character.apology2 { width: 44vw; }
+      h1{ font-size:1.4rem; }
+      .card{ padding:14px; border-radius:14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Landing Page -->
+  <div id="landing" class="page active">
+    <img id="char-landing" class="character enter-up" src="images/kuromi-love.png" alt="Kuromi Love">
+
+    <div class="card">
+      <h1>I messed up… please read 🥺</h1>
+      <p>This is something I need you to know from my heart.</p>
+
+      <div class="buttons">
+        <button class="btn-primary" onclick="goChoice()" aria-label="I will">I will</button>
+        <button class="btn-muted" onclick="goBeg()" aria-label="No thanks">No thanks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Choice Page -->
+  <div id="choice" class="page">
+    <img id="char-choice" class="character choice enter-up" src="images/kuromi-begging.png" alt="Kuromi Begging">
+
+    <div class="card">
+      <p>Please don’t ignore my messages.</p>
+      <p>I miss you, and I just want to talk with you.</p>
+      <p>I keep checking my phone, hoping it’s you.</p>
+      <p>Your words calm me, and your replies bring peace to my heart.</p>
+      <p>Please talk to me again… I’m still waiting.</p>
+
+      <div class="buttons">
+        <button class="btn-primary" onclick="goApology1()">okay, I’ll reply your text and forgive you</button>
+        <button class="btn-muted" onclick="goBeg()">no, thanks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apology Page 1 -->
+  <div id="apology1" class="page">
+    <img id="char-apo1" class="character apology1 enter-up" src="images/scared-kuromi.png" alt="Kuromi Scared">
+
+    <div class="card">
+      <p class="apology">
+I’m truly sorry if, during my live stream, I made you feel ignored.
+I never — ever — meant to ignore you.
+Even if I didn’t realize it at that moment,
+please believe me when I say
+I was always paying attention to you.
+
+I may still be confused about when I hurt you,
+but I understand that you felt it —
+and your feelings matter to me.
+
+So even if it wasn’t my intention,
+I accept that this is my mistake.
+      </p>
+
+      <div class="buttons">
+        <button class="btn-primary" onclick="goApology2()">continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apology Page 2 -->
+  <div id="apology2" class="page">
+    <img id="char-apo2" class="character apology2 enter-up" src="images/sad-kuromi.png" alt="Kuromi Sad">
+
+    <div class="card">
+      <p class="apology">
+Please forgive me, my love.
+I’m begging you with all my heart.
+I miss my Suavee so much.
+
+During my live stream, I felt so empty
+when your name didn’t appear.
+That’s when I realized
+how quiet everything feels without you.
+
+You were never invisible to me.
+You are important.
+You are seen.
+And you are deeply loved.
+
+Please come back to me.
+I’m truly, deeply sorry.
+      </p>
+    </div>
+  </div>
+
+  <!-- No Thanks Page -->
+  <div id="beg" class="page dark">
+    <img id="char-beg" class="character beg enter-up" src="images/kuromi-cry1.png" alt="Kuromi Crying">
+
+    <div class="card">
+      <p>I'm begging... please...</p>
+
+      <div class="buttons">
+        <button class="btn-primary" onclick="goBack()">ok, back</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let heartsInterval = null;
+
+    function hideAll() {
+      // clear hearts when leaving apology2
+      if (heartsInterval) { clearInterval(heartsInterval); heartsInterval = null; }
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    }
+
+    function goChoice() {
+      hideAll();
+      document.getElementById('choice').classList.add('active');
+    }
+
+    function goApology1() {
+      hideAll();
+      document.getElementById('apology1').classList.add('active');
+    }
+
+    function goApology2() {
+      hideAll();
+      document.getElementById('apology2').classList.add('active');
+      spawnHearts();
+    }
+
+    function goBeg() {
+      hideAll();
+      document.getElementById('beg').classList.add('active');
+    }
+
+    function goBack() {
+      hideAll();
+      document.getElementById('landing').classList.add('active');
+    }
+
+    function spawnHearts() {
+      // avoid multiple intervals
+      if (heartsInterval) return;
+      heartsInterval = setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '❤';
+        heart.style.left = Math.random() * 92 + 'vw';
+        heart.style.fontSize = 12 + Math.random() * 18 + 'px';
+        heart.style.opacity = (0.6 + Math.random() * 0.4).toString();
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6200 + Math.random()*800);
+      }, 480);
+    }
+
+    // small accessibility: allow keyboard Enter on focused buttons
+    document.addEventListener('keyup', (e) => {
+      if (e.key === 'Escape') { goBack(); }
+    });
+  </script>
+</body>
+</html>
